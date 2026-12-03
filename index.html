@@ -188,6 +188,7 @@
       <div class="container">
         <p class="eyebrow">Pricing</p>
         <h2 class="h2">Simple plans. Pays for itself in one invoice.</h2>
+        <p class="pricing__currency-note" id="pricingCurrencyNote" aria-live="polite">Prices shown in your local currency when available.</p>
         <div class="plans">
           <article class="plan">
             <h3>Free Lifetime</h3>
@@ -198,19 +199,18 @@
           <article class="plan plan--featured">
             <span class="plan__badge">Most popular</span>
             <h3>Pro Monthly</h3>
-            <p class="plan__price"><span class="price">$0.50</span><small>/user/mo</small></p>
-            <p class="plan__local-price">₹29 / user / month</p>
+            <p class="plan__price"><span class="price" data-inr="29" data-price-kind="monthly">₹29</span><small>/user/mo</small></p>
             <ul><li>Unlimited clients & projects</li><li>Unlimited invoices</li><li>Online payments & reminders</li><li>Profit reports</li></ul>
             <a href="#cta" class="btn btn--primary" data-scroll data-track="plan_select" data-plan="pro-monthly">Get Pro</a>
           </article>
           <article class="plan">
             <h3>Lifetime</h3>
-            <p class="plan__price"><span class="price">$5</span><small>one-time</small></p>
-            <p class="plan__local-price">₹499 one-time</p>
+            <p class="plan__price"><span class="price" data-inr="499" data-price-kind="lifetime">₹499</span><small>one-time</small></p>
             <ul><li>Pro features forever</li><li>Unlimited clients & projects</li><li>Unlimited invoices</li><li>Online payments & reminders</li><li>Profit reports</li></ul>
             <a href="#cta" class="btn btn--ghost" data-scroll data-track="plan_select" data-plan="lifetime">Get Lifetime</a>
           </article>
         </div>
+        <p class="pricing__privacy-note">We use your public IP address only to estimate your country and local currency. TimeBill does not store your IP address. Currency conversion uses the latest available reference exchange rates.</p>
       </div>
     </section>
 

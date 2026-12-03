@@ -164,6 +164,56 @@ $$(".count").forEach((el) => {
 });
 gsap.from(".quote, .stat", { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".stats", start: "top 80%" } });
 
+// Local pricing: detect the visitor's currency from IP geolocation, then
+// convert the INR base prices using the latest available reference FX rate.
+async function applyLocalPricing() {
+  const note = $("#pricingCurrencyNote");
+  const priceNodes = $("[data-inr][data-price-kind]");
+  try {
+    const geoResponse = await fetch("https://ipapi.co/json/", { headers: { Accept: "application/json" }, cache: "no-store" });
+    if (!geoResponse.ok) throw new Error("Location lookup unavailable");
+    const geo = await geoResponse.json();
+    const currency = String(geo.currency || "").toUpperCase();
+    const country = String(geo.country_name || "").trim();
+    if (!/^[A-Z]{3}$/.test(currency)) throw new Error("Local currency unavailable");
+
+    if (currency === "INR") {
+      priceNodes.forEach((node) => {
+        node.textContent = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(node.dataset.inr));
+      });
+      if (note) note.textContent = "Prices shown in Indian Rupees (INR).";
+      return;
+    }
+
+    const rateResponse = await fetch("https://api.frankfurter.dev/v2/rate/INR/" + encodeURIComponent(currency), { headers: { Accept: "application/json" }, cache: "no-store" });
+    if (!rateResponse.ok) throw new Error("Exchange rate unavailable for " + currency);
+    const rateData = await rateResponse.json();
+    const rate = Number(rateData.rate);
+    if (!Number.isFinite(rate) || rate <= 0) throw new Error("Invalid exchange rate");
+
+    const locale = navigator.language || "en";
+    priceNodes.forEach((node) => {
+      const converted = Number(node.dataset.inr) * rate;
+      node.textContent = new Intl.NumberFormat(locale, {
+        style: "currency",
+        currency,
+        currencyDisplay: "symbol",
+        maximumFractionDigits: 2
+      }).format(converted);
+    });
+    if (note) note.textContent = country
+      ? "Prices shown in " + currency + " for " + country + " using the latest available reference exchange rate."
+      : "Prices shown in your local currency using the latest available reference exchange rate.";
+  } catch (error) {
+    console.warn("Local pricing unavailable; keeping INR prices.", error);
+    priceNodes.forEach((node) => {
+      node.textContent = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(node.dataset.inr));
+    });
+    if (note) note.textContent = "Prices shown in INR. Local currency conversion is temporarily unavailable.";
+  }
+}
+applyLocalPricing();
+
 // Pricing cards use fixed monthly and lifetime prices; no billing-period toggle.
 gsap.from(".plan", { y: 60, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: ".plans", start: "top 80%" } });
 
