@@ -164,19 +164,7 @@ $$(".count").forEach((el) => {
 });
 gsap.from(".quote, .stat", { y: 40, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".stats", start: "top 80%" } });
 
-// Pricing toggle
-$$(".toggle__btn").forEach((btn) =>
-  btn.addEventListener("click", () => {
-    $$(".toggle__btn").forEach((b) => b.classList.toggle("is-active", b === btn));
-    const yearly = btn.dataset.period === "yearly";
-    $$(".price").forEach((p) => {
-      const val = yearly ? p.dataset.y : p.dataset.m;
-      gsap.fromTo(p, { y: -10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 });
-      p.textContent = "$" + val;
-    });
-    track("pricing_toggle", { period: btn.dataset.period });
-  })
-);
+// Pricing cards use fixed monthly and lifetime prices; no billing-period toggle.
 gsap.from(".plan", { y: 60, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: ".plans", start: "top 80%" } });
 
 // FAQ

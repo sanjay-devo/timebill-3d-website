@@ -273,3 +273,8 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Pricing card actions and local currency */
+.plan > .btn { align-self: center; }
+.plan__local-price { color: var(--muted); font-size: 15px; margin: -16px 0 22px; }
